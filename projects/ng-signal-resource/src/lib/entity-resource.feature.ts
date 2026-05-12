@@ -7,7 +7,7 @@ import {
   withState,
 } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { pipe, switchMap, tap, catchError, EMPTY } from 'rxjs';
+import { pipe, switchMap, tap, catchError, finalize, EMPTY } from 'rxjs';
 import type { EntityApi, EntityResourceOptions, EntityState } from './entity-resource.types';
 import { extractErrorMessage } from './entity-resource.types';
 
@@ -163,7 +163,7 @@ export function withEntityResource<
         pipe(
           tap(() => patchState(store, { isSaving: true, error: null })),
           switchMap(({ id, dto }) => {
-            // Snapshot for rollback
+            // Snapshot for rollback (taken before the optimistic patch)
             const snapshot = [...store.entities()];
 
             // Optimistic: patch matching entity immediately
@@ -172,21 +172,34 @@ export function withEntityResource<
             );
             patchState(store, { entities: optimistic });
 
+            // Track whether tap or catchError handled the terminal event.
+            // finalize fires on success, error, AND switchMap cancellation.
+            // Without this flag, cancellation leaves the optimistic patch stuck.
+            let handled = false;
+
             return api.update(id, dto).pipe(
               tap((updated) => {
+                handled = true;
                 const current = store.entities().map((e) =>
                   idOf(e) === id ? updated : e,
                 );
                 patchState(store, { entities: current, isSaving: false });
               }),
               catchError((err: unknown) => {
-                // Rollback
+                handled = true;
                 patchState(store, {
                   entities: snapshot,
                   isSaving: false,
                   error: extractErrorMessage(err),
                 });
                 return EMPTY;
+              }),
+              finalize(() => {
+                // Fires on cancellation when switchMap receives a new emission.
+                // Rollback the optimistic patch to prevent stuck state.
+                if (!handled) {
+                  patchState(store, { entities: snapshot, isSaving: false });
+                }
               }),
             );
           }),
@@ -208,16 +221,26 @@ export function withEntityResource<
               entities: snapshot.filter((e) => idOf(e) !== id),
             });
 
+            let handled = false;
+
             return api.delete(id).pipe(
-              tap(() => patchState(store, { isDeleting: false })),
+              tap(() => {
+                handled = true;
+                patchState(store, { isDeleting: false });
+              }),
               catchError((err: unknown) => {
-                // Rollback
+                handled = true;
                 patchState(store, {
                   entities: snapshot,
                   isDeleting: false,
                   error: extractErrorMessage(err),
                 });
                 return EMPTY;
+              }),
+              finalize(() => {
+                if (!handled) {
+                  patchState(store, { entities: snapshot, isDeleting: false });
+                }
               }),
             );
           }),
