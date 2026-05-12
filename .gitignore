@@ -1,0 +1,20 @@
+# Dependencies
+/node_modules/
+
+# Build outputs
+/dist/
+
+# Angular cache
+/.angular/cache/
+
+# Coverage
+/coverage/
+
+# IDE
+/.idea/
+/.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

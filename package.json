@@ -1,0 +1,48 @@
+{
+  "name": "@ng-craft/signal-resource",
+  "version": "1.0.0",
+  "description": "NgRx SignalStore factory that generates complete, typed CRUD stores for any entity in 3 lines.",
+  "keywords": [
+    "angular",
+    "ngrx",
+    "signals",
+    "signal-store",
+    "entity",
+    "crud",
+    "state-management"
+  ],
+  "author": {
+    "name": "Takieddine Messaoudi",
+    "email": "takieddine.messaoudi@claude.grdf.fr"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "ng build ng-signal-resource",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "ng lint"
+  },
+  "private": false,
+  "dependencies": {},
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^17.0.0",
+    "@angular/cli": "^17.0.0",
+    "@angular/compiler-cli": "^17.0.0",
+    "@ngrx/signals": "^17.0.0",
+    "@testing-library/angular": "^17.0.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "ng-packagr": "^17.0.0",
+    "typescript": "~5.4.0",
+    "vitest": "^1.0.0",
+    "jsdom": "^24.0.0",
+    "rxjs": "^7.8.0",
+    "zone.js": "^0.14.0"
+  },
+  "peerDependencies": {
+    "@angular/core": "^17.0.0",
+    "@angular/common": "^17.0.0",
+    "@ngrx/signals": "^17.0.0",
+    "rxjs": "^7.8.0"
+  }
+}
