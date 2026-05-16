@@ -36,7 +36,7 @@
     "@ngrx/signals": "^17.0.0",
     "@testing-library/angular": "^17.0.0",
     "@vitest/coverage-v8": "^1.0.0",
-    "ng-packagr": "^17.0.0",
+    "ng-packagr": "^21.2.3",
     "typescript": "~5.4.0",
     "vitest": "^1.0.0",
     "jsdom": "^24.0.0",
