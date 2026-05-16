@@ -18,7 +18,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/takieddine-messaoudi/ng-signal-resource"
+    "url": "https://github.com/tmessaoudi-official/ng-signal-resource"
   },
   "scripts": {
     "build": "ng build ng-signal-resource",

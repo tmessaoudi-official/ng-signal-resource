@@ -8,7 +8,7 @@
 ## Getting started
 
 ```bash
-git clone https://github.com/takieddine-messaoudi/ng-signal-resource
+git clone https://github.com/tmessaoudi-official/ng-signal-resource
 cd ng-signal-resource
 npm install
 ```
