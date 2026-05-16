@@ -31,7 +31,7 @@
   "dependencies": {},
   "devDependencies": {
     "@angular-devkit/build-angular": "^17.0.0",
-    "@angular/cli": "^17.0.0",
+    "@angular/cli": "^21.2.11",
     "@angular/compiler-cli": "^17.0.0",
     "@ngrx/signals": "^17.0.0",
     "@testing-library/angular": "^17.0.0",
