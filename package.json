@@ -34,7 +34,7 @@
     "@angular/cli": "^17.0.0",
     "@angular/compiler-cli": "^17.0.0",
     "@ngrx/signals": "^17.0.0",
-    "@testing-library/angular": "^17.0.0",
+    "@testing-library/angular": "^19.2.1",
     "@vitest/coverage-v8": "^1.0.0",
     "ng-packagr": "^17.0.0",
     "typescript": "~5.4.0",
