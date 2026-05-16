@@ -13,9 +13,13 @@
   ],
   "author": {
     "name": "Takieddine Messaoudi",
-    "email": "takieddine.messaoudi@claude.grdf.fr"
+    "email": "takieddine.messaoudi.official@gmail.com"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/takieddine-messaoudi/ng-signal-resource"
+  },
   "scripts": {
     "build": "ng build ng-signal-resource",
     "test": "vitest run",
